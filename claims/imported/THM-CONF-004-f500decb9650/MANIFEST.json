@@ -1,0 +1,11 @@
+{
+  "files": {
+    "artifacts/artifacts/conformal.json": "79100d8f1e581a27012f68d0c13fb6c162cfec9ad8d93bd75122898cf9c6dab1",
+    "claim.json": "fd100c380cb53aa5df109102a8a10f332aaedb68bb114e71ea63444aa956362e",
+    "code/theorems/conformal.py": "7c067440cd31346a59f1754257f7900262c995e441e098ff642d34e5c84a5610",
+    "code/theorems/evidence_conformal.py": "a3bdf313e97d528fc6afe0d3c7f00fba36eaaa678b71b71287836839872f0229",
+    "provenance.json": "a4b0cfead84177f73edc7b85bb5bbcd7357f9e4954786691715328dcb67919f2"
+  },
+  "schema": "bundle_v1",
+  "status": "verified"
+}

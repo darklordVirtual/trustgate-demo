@@ -1,0 +1,13 @@
+{
+  "files": {
+    "artifacts/results/far_confidence_sequence_v1.json": "b8d004d552131ddf2d1fa50d615cce9a3e49939bdaba798a8c318f22ee29ca80",
+    "artifacts/results/longitudinal_stability_v1.json": "7315bd2b77785ec59a8f8a8636c99f23e9acaf0def81aaa2ca957a59efb3ecbd",
+    "claim.json": "3c5858051c12bbadfc78ffcb91c8eccd3e92e729718478977851b94938ef3b00",
+    "code/remora/selective/confidence_sequence.py": "2891332beb05cfb3928032ff3de0f2a3b867774a16f4ee231ac9ec8579378950",
+    "code/scripts/compute_far_confidence_sequence.py": "78aeba735df73f0795fadf2a52ed7fdccf65c3e90124579f011b325ed0387daf",
+    "literature/claim-011-confidence-sequences.md": "bfb0b331c456007fdd784808dc7c2d02c21df1b69b0f4cb45899cf21100d950e",
+    "provenance.json": "8db06022281047bd21ca5cab1ddf6ab1ef7cbcae39a7be165f22ccc30a118876"
+  },
+  "schema": "bundle_v1",
+  "status": "verified"
+}

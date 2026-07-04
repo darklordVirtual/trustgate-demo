@@ -1,0 +1,14 @@
+{
+  "bundle_id": "724d6fe765b06e6c181ec67a96e18f004313292f4b216e78f72c40d95b58fb8e",
+  "caveat": "Cycle-level bound on the indicator \"any false accept in this cycle\" \u2014 NOT a per-decision FAR bound (per-decision counts are not aggregated in the input artifact). The method's validity is theorem-backed (Ville 1939; Howard et al. 2021); the numeric bound inherits the internal-telemetry provenance of the input artifact. Time-uniformity costs width: the bound is ~2x wider than a fixed-N Wilson interval at the same N \u2014 this is the price of surviving optional stopping, and is the reason it is safe for a gate that closes on a data-dependent date.",
+  "claim_id": "CLAIM-011",
+  "evidence_level": "theoretical",
+  "files": {
+    "remora/selective/confidence_sequence.py": "2891332beb05cfb3928032ff3de0f2a3b867774a16f4ee231ac9ec8579378950",
+    "scripts/compute_far_confidence_sequence.py": "78aeba735df73f0795fadf2a52ed7fdccf65c3e90124579f011b325ed0387daf"
+  },
+  "note": "Files are byte-exact from the bundle; the generated binding test fails if they are edited. Fork explicitly by deleting the binding test.",
+  "source_commit": "d01677a2670c72613134f517f7745eb63ec6e1e3",
+  "source_repo": "github.com/darklordVirtual/REMORA-research",
+  "statement": "Over the REM-020 monitoring window, 0 of 168 analyzed adapt cycles contained a false accept. The Beta-mixture confidence sequence gives a 95% time-uniform upper bound of 4.72% on the per-cycle FA-indicator rate \u2014 valid under continuous monitoring and data-dependent stopping (Ville's inequality), unlike the fixed-N Wilson intervals reported elsewhere in this repository.\n"
+}

@@ -1,0 +1,20 @@
+{
+  "alarm_round": null,
+  "alarm_threshold": 0.5,
+  "alpha_conformal": "1/10",
+  "alpha_monitor": 0.05,
+  "certified_round": 94,
+  "certify_threshold": 0.2,
+  "claim011_crosscheck_exact": true,
+  "conformal_quantile": 2.735723,
+  "coverage": "373/400",
+  "coverage_float": 0.9325,
+  "coverage_met": true,
+  "coverage_target": "9/10",
+  "final_fa_upper_bound": 0.121866,
+  "misses": 27,
+  "n_calibration": 99,
+  "n_rounds": 400,
+  "schema": "trustgate_run_v1",
+  "seed": 20260705
+}

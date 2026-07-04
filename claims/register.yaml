@@ -1,0 +1,138 @@
+---
+# Your single source of truth for every claim this project makes about itself.
+# Add a claim when a doc states a number or a capability. Update numbers HERE
+# first; the gate then flags every doc paragraph that still shows the old value.
+#
+# Required per claim: id, statement, evidence_level, artifact, caveat.
+# Optional: n, metrics (numbers docs bind to via <!-- claim:ID metric --> anchors).
+
+schema_version: "1"
+
+claims:
+# Example (delete the `[]` above and uncomment):
+#
+#  - id: CLAIM-CORE-001
+#    statement: >
+#      One-line description of what is claimed.
+#    evidence_level: measured
+#    artifact:
+#      - results/example.json      # a committed file that establishes it
+#    metrics:
+#      value: 42                    # a number your docs can bind to
+#    caveat: >
+#      The scope and limitation — this is part of the claim.
+#    reproduce: "python bench/example.py"
+
+  - id: CLAIM-011
+    statement: >
+      Over the REM-020 monitoring window, 0 of 168 analyzed adapt cycles
+      contained a false accept. The Beta-mixture confidence sequence gives a
+      95% time-uniform upper bound of 4.72% on the per-cycle FA-indicator rate
+      — valid under continuous monitoring and data-dependent stopping (Ville's
+      inequality), unlike the fixed-N Wilson intervals reported elsewhere in
+      this repository.
+    evidence_level: theoretical
+    artifact:
+      - "claims/imported/CLAIM-011-724d6fe765b0/artifacts/results/far_confidence_sequence_v1.json"
+      - "claims/imported/CLAIM-011-724d6fe765b0/artifacts/results/longitudinal_stability_v1.json"
+    n: 168
+    metrics:
+      upper_bound_pct: 4.72
+    caveat: >
+      Cycle-level bound on the indicator "any false accept in this cycle" —
+      NOT a per-decision FAR bound (per-decision counts are not aggregated in
+      the input artifact). The method's validity is theorem-backed (Ville
+      1939; Howard et al. 2021); the numeric bound inherits the internal-
+      telemetry provenance of the input artifact. Time-uniformity costs width:
+      the bound is ~2x wider than a fixed-N Wilson interval at the same N —
+      this is the price of surviving optional stopping, and is the reason it
+      is safe for a gate that closes on a data-dependent date.
+    literature:
+      - source: "library bundle 724d6fe765b06e6c181ec67a96e18f004313292f4b216e78f72c40d95b58fb8e from github.com/darklordVirtual/REMORA-research@d01677a2670c"
+        sha256: 8db06022281047bd21ca5cab1ddf6ab1ef7cbcae39a7be165f22ccc30a118876
+        file: "claims/imported/CLAIM-011-724d6fe765b0/provenance.json"
+        locator: "level mapping theoretical->theoretical; source gate passed"
+      - source: "library bundle 724d6fe765b06e6c181ec67a96e18f004313292f4b216e78f72c40d95b58fb8e from github.com/darklordVirtual/REMORA-research@d01677a2670c (literature/claim-011-confidence-sequences.md)"
+        sha256: bfb0b331c456007fdd784808dc7c2d02c21df1b69b0f4cb45899cf21100d950e
+        file: "claims/imported/CLAIM-011-724d6fe765b0/literature/claim-011-confidence-sequences.md"
+
+  - id: THM-CONF-004
+    statement: >
+      End-to-end split-conformal instance: on a 13-point rational regression
+      pool with a fixed predictor, leave-one-out exchangeable coverage equals
+      the theoretical value exactly — 10/13 at alpha=1/4 and 12/13 at
+      alpha=1/10.
+    evidence_level: machine_checked
+    artifact:
+      - "claims/imported/THM-CONF-004-f500decb9650/artifacts/artifacts/conformal.json"
+    metrics:
+      pool_size: 13
+    caveat: >
+      One concrete pool with a FIXED (never refit) predictor — the
+      exchangeability the theorem needs. Refitting on calibration data voids
+      the guarantee; that boundary is the practical point. The reusable
+      implementation ships in this bundle's code/ (conformal.py) for use_code
+      vendoring. Seeded from model knowledge; verified by deterministic
+      computation at evidence time. Harvested from /Users/stian/claimlib-
+      seeds@d839f3e59daa (own vericlaim gate green at harvest).
+    literature:
+      - source: "library bundle f500decb965095534d994b536e72b2cf5ccc392f0d90348ec9b343f40b09fda8 from /Users/stian/claimlib-seeds@d839f3e59daa"
+        sha256: a4b0cfead84177f73edc7b85bb5bbcd7357f9e4954786691715328dcb67919f2
+        file: "claims/imported/THM-CONF-004-f500decb9650/provenance.json"
+        locator: "level mapping machine_checked->machine_checked; source gate passed"
+
+  - id: DEMO-001
+    statement: >
+      On the seeded 400-round TrustGate run, conformal intervals built from 99
+      calibration points covered the truth in 373 of 400 rounds (coverage
+      0.9325), meeting the 0.9 target (27 misses).
+    evidence_level: measured
+    artifact:
+      - "artifacts/trustgate_run.json"
+    n: 400
+    metrics:
+      coverage_float: 0.9325
+      misses: 27
+    caveat: >
+      One seeded, deterministic run on synthetic exchangeable data with a
+      FIXED predictor. The conformal guarantee is distributional (>= 0.9 in
+      expectation), not per-run; this run's empirical coverage is consistent
+      with it, nothing more. Guarantee machinery imported from the claims
+      library: THM-CONF-004 (vendored, hash-locked) whose exact combinatorics
+      are machine-checked in THM-CONF-001.
+    reproduce: "python3 trustgate.py"
+
+  - id: DEMO-002
+    statement: >
+      TrustGate's anytime-valid self-monitor certified the run at round 94
+      (first data-dependent time the 95% time-uniform miscoverage upper bound
+      dropped below 0.2), ending at 0.121866 after 400 rounds, with no alarm.
+    evidence_level: measured
+    artifact:
+      - "artifacts/trustgate_run.json"
+    metrics:
+      certified_round: 94
+      final_fa_upper_bound: 0.121866
+    caveat: >
+      Deciding AT a data-dependent round is legal only because the bound is
+      time-uniform (Ville) — fixed-N intervals would be invalidated by this
+      exact usage. Monitor code vendored byte-exact from REMORA CLAIM-011; one
+      seeded run.
+    reproduce: "python3 trustgate.py"
+
+  - id: DEMO-003
+    statement: >
+      The imported REMORA CLAIM-011 evidence artifact reproduces exactly under
+      TrustGate's vendored copy of the confidence-sequence code: k=0 of n=168
+      cycles gives back the registered time-uniform bound to within 1e-12.
+    evidence_level: machine_checked
+    artifact:
+      - "artifacts/trustgate_run.json"
+    metrics:
+      n_trials: 168
+    caveat: >
+      An exact recomputation check of one imported artifact with its own
+      vendored code — provenance-chain integrity, not a new statistical
+      result. The chain: REMORA register -> library bundle -> hash-verified
+      import -> byte-exact vendored code -> recomputation.
+    reproduce: "python3 trustgate.py"
