@@ -1,4 +1,11 @@
-# TrustGate — a gatekeeper with guarantees behind every number
+# Would you ship an AI decision you can't defend?
+
+TrustGate is a working decision gate where every accept, every abstention and
+every reported number can be traced to verified evidence — because its
+guarantees were **imported, not asserted**: conformal prediction from a
+machine-checked theorem library, self-monitoring from REMORA's audited
+statistics. Edit one vendored line and the test suite fails. Change one
+reported number and CI fails. That is the demo.
 
 A demo of programming WITH the claims library: two guarantees from two
 different gate-verified projects, composed into one running system, itself a
